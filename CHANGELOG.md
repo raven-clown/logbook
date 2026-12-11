@@ -12,7 +12,7 @@ All notable changes are listed here. The format follows [Keep a Changelog](https
 
 ### Changed
 
-- Built with Go 1.27.5, which fixes vulnerabilities in the standard library's `net/http` and `encoding/json`.
+- Built with Go 1.27.5, which fixes vulnerabilities in the standard library's `net/http` and `encoding/json`, and with `golang.org/x/net` v0.64.0, which fixes excessive CPU use in IDNA processing (GO-2026-7051).
 
 ## [0.2.0] - 2026-11-21
 
