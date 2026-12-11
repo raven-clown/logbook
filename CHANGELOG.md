@@ -10,6 +10,10 @@ All notable changes are listed here. The format follows [Keep a Changelog](https
 - A memory with `valid_until` shows as stale, with reason `expired`, once that time has passed (the `expiry` staleness rule, on by default). `logbook list --stale` still looks at `review_after` only.
 - `logbook mcp` with no `--project` and no `default_project` setting uses the name of the git repository it was started in, or the folder name outside one, so memories land in that project. A folder name that is not a valid project id leaves the project unset, as before.
 
+### Changed
+
+- Built with Go 1.27.5, which fixes vulnerabilities in the standard library's `net/http` and `encoding/json`, and with `golang.org/x/net` v0.64.0, which fixes excessive CPU use in IDNA processing (GO-2026-7051).
+
 ## [0.2.0] - 2026-11-21
 
 ### Added
