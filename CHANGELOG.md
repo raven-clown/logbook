@@ -12,6 +12,7 @@ All notable changes are listed here. The format follows [Keep a Changelog](https
 - A memory with `valid_until` shows as stale, with reason `expired`, once that time has passed (the `expiry` staleness rule, on by default). `logbook list --stale` still looks at `review_after` only.
 - A `url` staleness rule (`staleness.URL`) that probes `http` and `https` entries in `refs` with `HEAD` (falling back to `GET` on 405), marking memories stale on 404/410 (`ref gone: <url>`) or a newer `Last-Modified` header (`ref changed: <url>`), with 5s timeout, 3-redirect cap, 1h per-URL cache, and `staleness.url.allow_private` settings for private/loopback addresses.
 - `logbook mcp` with no `--project` and no `default_project` setting uses the name of the git repository it was started in, or the folder name outside one, so memories land in that project. A folder name that is not a valid project id leaves the project unset, as before.
+- `logbook mcp` marks a memory stale when a file in its `refs` changed in git after the memory was last confirmed (or created), with reason `ref changed: <path>`, or is gone at `HEAD`, with `ref deleted: <path>` (the `git` staleness rule, `staleness.Git`). Paths are relative to the folder `logbook mcp` started in. URLs are ignored, and outside a git repository or without git nothing is marked stale.
 
 ### Changed
 
